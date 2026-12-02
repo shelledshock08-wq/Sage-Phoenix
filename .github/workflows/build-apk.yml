@@ -12,42 +12,40 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout project
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
 
-      - name: Prepare debug keystore
+      - name: Accept SDK licenses and generate debug keystore
         run: |
-          if [ -f debug.keystore.base64 ] && [ ! -f debug.keystore ]; then
-            base64 -d debug.keystore.base64 > debug.keystore
-          fi
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          rm -f debug.keystore
+          keytool -genkeypair -noprompt -keystore debug.keystore \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Build Debug APK
-        run: gradle :app:assembleDebug
+        run: gradle :app:assembleDebug --no-daemon --no-configuration-cache
 
-      - name: Publish direct Velour.apk download in Releases
+      - name: Publish Velour.apk to Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk Velour.apk
-          gh release delete latest --yes 2>/dev/null || true
+          gh release delete latest --cleanup-tag --yes 2>/dev/null || true
           gh release create latest Velour.apk \
             --title "Velour (Latest APK)" \
-            --notes "Tap Velour.apk below to download and install directly on Android."
+            --notes "Tap Velour.apk below to install on Android."
 
-      - name: Upload Velour Debug APK artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: Velour-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
