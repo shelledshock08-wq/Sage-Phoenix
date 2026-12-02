@@ -1,0 +1,6 @@
+{
+  "name": "Velour",
+  "description": "Immersive male-to-female living mirror with persistent face and body transformation, hair removal, hourglass sculpting, and real-time louder feminine voice.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

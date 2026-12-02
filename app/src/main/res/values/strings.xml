@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Velour</string>
+    <string name="welcome_eyebrow">PRIVATE ON-DEVICE MIRROR</string>
+    <string name="welcome_title">Step into her reflection.</string>
+    <string name="welcome_subtitle">Engineered exclusively for men. Full facial and body hair erasure, feminine face, hair, chest, and hourglass curves, plus a real-time louder feminine voice—100% on your device.</string>
+    <string name="welcome_grant_cta">Enter the Mirror</string>
+    <string name="welcome_privacy_note">No cloud uploads, no accounts. Camera and microphone stay strictly on your phone.</string>
+    <string name="permission_denied_banner">Camera access is required for your live reflection. Microphone access unlocks the real-time feminine voice.</string>
+    <string name="permission_open_settings">Open Settings</string>
+    <string name="permission_retry">Allow Access</string>
+    <string name="cd_flip_camera">Switch front or rear camera</string>
+    <string name="cd_ring_light">Toggle vanity ring light</string>
+    <string name="cd_roleplay_cues">Toggle voice roleplay cue card</string>
+    <string name="cd_compare_raw">Press and hold to compare original reflection</string>
+    <string name="cd_voice_toggle">Toggle real-time feminine voice</string>
+    <string name="cd_shutter_photo">Capture photo</string>
+    <string name="cd_shutter_video">Start or stop video recording</string>
+    <string name="cd_open_gallery">Open private capture gallery</string>
+    <string name="cd_open_studio">Open transformation studio controls</string>
+    <string name="cd_hide_hud">Tap mirror to hide or reveal controls</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_share_media">Share capture</string>
+    <string name="cd_delete_media">Delete capture</string>
+    <string name="cd_edit_persona_name">Rename your feminine persona</string>
+    <string name="gallery_title">Private Captures</string>
+    <string name="gallery_empty_title">Your mirror awaits</string>
+    <string name="gallery_empty_subtitle">Photos and videos with your transformed reflection and feminine voice will appear here.</string>
+    <string name="studio_title">Transform Studio</string>
+    <string name="studio_reset">Reset Tab</string>
+</resources>
